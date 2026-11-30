@@ -1,5 +1,3 @@
-'use client';
-
 import Hero from "./src/Hero";
 import Navbar from "./src/Navbar";
 
@@ -10,24 +8,28 @@ const sections = [
     number: "01",
     title: "Selected Work",
     subtitle: "A closer look at products I've built.",
+    description: "From product ideas to production-ready experiences.",
   },
   {
     id: "experience",
     number: "02",
     title: "Experience",
     subtitle: "The teams, products and problems I've worked on.",
+    description: "A journey through the products and teams I've contributed to.",
   },
   {
     id: "stack",
     number: "03",
     title: "My Toolkit",
     subtitle: "Technologies I use to turn ideas into products.",
+    description: "The tools and technologies behind my work.",
   },
   {
     id: "contact",
     number: "04",
     title: "Let's Connect",
     subtitle: "Have an interesting opportunity? Let's talk.",
+    description: "I'm always interested in meaningful products and great teams.",
   },
 ];
 
@@ -35,33 +37,40 @@ export default function Home() {
   return (
     <main className="site-shell">
       <Navbar />
+
       <Hero />
 
       {sections.map((section) => (
         <section
           key={section.id}
           id={section.id}
-          className="container-width border-t border-white/[0.07] py-24"
+          className="container-width section-divider border-t py-24 sm:py-32"
         >
-          <div className="eyebrow mb-5">
+          <div className="eyebrow mb-6">
             <span className="eyebrow-dot" />
             {section.number} / {section.title}
           </div>
 
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+          <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#f4f1ff] sm:text-5xl">
             {section.subtitle}
           </h2>
 
-          <p className="mt-5 text-sm text-[#69746b]">
-            This section will be developed in the next iteration.
+          <p className="mt-5 text-sm text-[#9290a7]">
+            {section.description}
           </p>
+
+          <div className="mt-10 h-px w-24 bg-gradient-to-r from-violet-400/60 to-transparent" />
         </section>
       ))}
 
-      <footer className="container-width border-t border-white/[0.07] py-8">
-        <div className="flex flex-col justify-between gap-3 text-xs text-[#69746b] sm:flex-row">
-          <p>© {new Date().getFullYear()} Gaurav Sheoran. All rights reserved.</p>
-          <p>Designed & built with Next.js.</p>
+      <footer className="container-width section-divider border-t py-8">
+        <div className="flex flex-col justify-between gap-3 text-xs text-[#77758d] sm:flex-row">
+          <p>© 2026 Gaurav Sheoran. All rights reserved.</p>
+
+          <p>
+            Designed & built with{" "}
+            <span className="text-violet-300">Next.js</span>.
+          </p>
         </div>
       </footer>
     </main>

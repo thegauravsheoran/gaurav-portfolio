@@ -1,13 +1,7 @@
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siGithub, siLinkerd } from "simple-icons/icons";
-
-const navigation = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
-];
 
 function BrandIcon({
   path,
@@ -18,77 +12,83 @@ function BrandIcon({
 }) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      width="17"
-      height="17"
-      fill="currentColor"
       role="img"
       aria-label={label}
-      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      className="h-[17px] w-[17px] fill-current"
     >
       <path d={path} />
     </svg>
   );
 }
 
+const navLinks = [
+  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Navbar() {
   return (
-    <header className="fixed top-0 z-50 w-full px-4 pt-5">
-      <nav className="mx-auto flex max-w-[1120px] items-center justify-between rounded-full border border-white/[0.09] bg-[#0b0e0c]/85 px-5 py-3 shadow-2xl backdrop-blur-xl">
-
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#b7f77a] text-sm font-black text-[#10150d]">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-5">
+      <nav className="mx-auto flex max-w-[1120px] items-center justify-between rounded-2xl border border-violet-300/[0.12] bg-[#10111c]/85 px-4 py-3 shadow-[0_12px_50px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:px-5">
+        <Link
+          href="#home"
+          aria-label="Gaurav Sheoran home"
+          className="group flex items-center gap-2.5"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-500/25 to-indigo-500/20 text-sm font-bold text-violet-200 shadow-[0_0_22px_rgba(139,92,246,0.13)] transition group-hover:border-violet-300/40">
             GS
           </span>
-
-          <span className="text-sm font-semibold tracking-wide">
-            GAURAV<span className="text-[#b7f77a]">.</span>
+          <span className="hidden text-sm font-semibold tracking-tight text-[#f4f1ff] sm:block">
+            gaurav<span className="text-violet-300">.</span>
           </span>
-        </a>
+        </Link>
 
-        {/* Navigation links */}
         <div className="hidden items-center gap-7 md:flex">
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-xs font-medium text-[#929b94] transition-colors hover:text-[#b7f77a]"
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="text-[12px] font-medium text-[#a4a3b5] transition hover:text-violet-200"
             >
-              {item.label}
-            </a>
+              {link.label}
+            </Link>
           ))}
         </div>
 
-        {/* Social links and contact */}
-        <div className="flex items-center gap-4">
-          <a
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link
             href="https://github.com/thegauravsheoran"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="hidden text-[#929b94] transition-colors hover:text-[#b7f77a] sm:block"
+            className="text-[#9290a7] transition hover:text-violet-200"
           >
             <BrandIcon path={siGithub.path} label="GitHub" />
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="https://linkedin.com/in/gaurav-sheoran"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="hidden text-[#929b94] transition-colors hover:text-[#b7f77a] sm:block"
+            className="text-[#9290a7] transition hover:text-violet-200"
           >
             <BrandIcon path={siLinkerd.path} label="LinkedIn" />
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="mailto:thegauravsheoran@gmail.com"
-            className="flex items-center gap-2 rounded-full bg-[#b7f77a] px-4 py-2 text-xs font-bold text-[#10150d] transition-transform hover:scale-105"
+            className="group flex items-center gap-1.5 rounded-xl border border-violet-300/20 bg-violet-400/[0.09] px-3 py-2 text-[11px] font-semibold text-violet-100 transition hover:border-violet-300/40 hover:bg-violet-400/[0.16] sm:px-3.5"
           >
             Let's talk
-            <ArrowUpRight size={14} />
-          </a>
+            <ArrowUpRight
+              size={13}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </Link>
         </div>
       </nav>
     </header>

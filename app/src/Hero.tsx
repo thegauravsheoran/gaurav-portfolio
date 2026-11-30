@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -7,17 +8,7 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-
 import { siGithub, siLinkerd } from "simple-icons/icons";
-
-const technologies = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "JavaScript",
-  "Tailwind CSS",
-  "Redux Toolkit",
-];
 
 function BrandIcon({
   path,
@@ -28,279 +19,261 @@ function BrandIcon({
 }) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="currentColor"
       role="img"
       aria-label={label}
-      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      className="h-[16px] w-[16px] fill-current"
     >
       <path d={path} />
     </svg>
   );
 }
 
+const technologies = [
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Tailwind",
+  "Redux",
+  "React Query",
+];
+
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center pb-16 pt-32"
+      className="relative flex min-h-[850px] items-center overflow-hidden pb-20 pt-36 sm:min-h-[900px] sm:pt-32"
     >
-      <div className="container-width grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="subtle-grid pointer-events-none absolute inset-0 opacity-60" />
 
-        {/* LEFT CONTENT */}
-        <div className="relative z-10">
+      <div className="pointer-events-none absolute right-[-180px] top-[12%] h-[480px] w-[480px] rounded-full bg-violet-600/[0.10] blur-[130px]" />
 
-          <div className="eyebrow mb-7">
+      <div className="pointer-events-none absolute bottom-[5%] left-[-180px] h-[400px] w-[400px] rounded-full bg-indigo-600/[0.09] blur-[120px]" />
+
+      <div className="container-width relative z-10 grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div>
+          <div className="eyebrow mb-8">
             <span className="eyebrow-dot" />
-            SOFTWARE ENGINEER · OPEN TO OPPORTUNITIES
+            FRONTEND ENGINEER · 3+ YEARS EXPERIENCE
           </div>
 
-          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-[76px]">
+          <h1 className="max-w-[700px] text-[46px] font-semibold leading-[1.08] tracking-[-0.055em] text-[#f4f1ff] sm:text-6xl lg:text-[68px]">
             Hey, I'm
             <br />
-            <span className="text-gradient">
-              Gaurav Sheoran.
-            </span>
+            Gaurav <span className="text-gradient">Sheoran.</span>
           </h1>
 
-          <div className="mt-7 text-xl font-medium tracking-tight sm:text-2xl">
-            <span className="text-[#929b94]">
-              I build{" "}
-            </span>
-
-            <span className="role-rotator">
-              <span>scalable web products.</span>
-              <span>beautiful interfaces.</span>
-              <span>meaningful experiences.</span>
+          <div className="mt-7 text-[21px] font-medium tracking-tight text-[#c9c3dc] sm:text-[25px]">
+            I build{" "}
+            <span className="role-rotator text-gradient">
+              <span className="role-rotator-inner">
+                <span>scalable web products.</span>
+                <span>beautiful interfaces.</span>
+                <span>meaningful experiences.</span>
+                <span>scalable web products.</span>
+              </span>
             </span>
           </div>
 
-          <p className="mt-7 max-w-[540px] text-[15px] leading-8 text-[#929b94]">
-            Frontend Engineer with 3+ years of experience turning complex
-            ideas into intuitive, high-performance digital products.
-            Focused on React, TypeScript and building experiences people
-            actually love to use.
+          <p className="mt-7 max-w-[540px] text-[14px] leading-7 text-[#a4a3b5] sm:text-[15px]">
+            I'm a frontend engineer who enjoys turning complex problems into
+            intuitive, high-performance products. I work across the stack of
+            modern frontend technologies to build experiences that are
+            thoughtful, reliable, and ready for production.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-2 text-xs text-[#929b94]">
-            <MapPin size={14} className="text-[#b7f77a]" />
-            India
-
-            <span className="mx-2 h-1 w-1 rounded-full bg-white/20" />
-
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-[12px] text-[#9290a7]">
+            <span className="flex items-center gap-1.5">
+              <MapPin size={13} className="text-violet-300" />
+              India
+            </span>
+            <span className="text-[#48445a]">/</span>
             <span>Remote-friendly</span>
           </div>
 
-          {/* CTA BUTTONS */}
           <div className="mt-9 flex flex-wrap items-center gap-3">
-
-            <a
+            <Link
               href="#work"
-              className="flex items-center gap-2 rounded-full bg-[#b7f77a] px-6 py-3.5 text-sm font-bold text-[#10150d] transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(183,247,122,0.2)]"
+              className="purple-button group flex items-center gap-2 rounded-xl px-5 py-3.5 text-[12px] font-semibold"
             >
               Explore my work
-              <ArrowUpRight size={17} />
-            </a>
+              <ArrowUpRight
+                size={15}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
 
             <a
               href="/resume/Gaurav_Sheoran.pdf"
               download
-              className="flex items-center gap-2 rounded-full border border-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-[#b7f77a]/50 hover:text-[#b7f77a]"
+              className="flex items-center gap-2 rounded-xl border border-violet-300/[0.18] bg-white/[0.025] px-5 py-3.5 text-[12px] font-semibold text-[#d8d3e8] transition hover:border-violet-300/40 hover:bg-violet-400/[0.08] hover:text-white"
             >
-              <Download size={16} />
-              Resume
+              <Download size={14} />
+              Download resume
             </a>
-
           </div>
 
-          {/* SOCIAL LINKS */}
-          <div className="mt-9 flex flex-wrap items-center gap-5">
-
-            <a
+          <div className="mt-9 flex items-center gap-5">
+            <Link
               href="https://github.com/thegauravsheoran"
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub"
-              className="text-[#929b94] transition-colors hover:text-[#b7f77a]"
+              className="flex items-center gap-2 text-[12px] text-[#9290a7] transition hover:text-violet-200"
             >
               <BrandIcon path={siGithub.path} label="GitHub" />
-            </a>
+              GitHub
+            </Link>
 
-            <a
+            <Link
               href="https://linkedin.com/in/gaurav-sheoran"
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn"
-              className="text-[#929b94] transition-colors hover:text-[#b7f77a]"
+              className="flex items-center gap-2 text-[12px] text-[#9290a7] transition hover:text-violet-200"
             >
               <BrandIcon path={siLinkerd.path} label="LinkedIn" />
-            </a>
+              LinkedIn
+            </Link>
 
             <a
               href="mailto:thegauravsheoran@gmail.com"
-              className="text-xs text-[#929b94] transition-colors hover:text-[#b7f77a]"
+              className="text-[12px] text-[#9290a7] transition hover:text-violet-200"
             >
-              thegauravsheoran@gmail.com
+              Email
             </a>
-
           </div>
         </div>
 
-        {/* RIGHT VISUAL PANEL */}
-        <div className="relative mx-auto w-full max-w-[470px]">
+        <div className="relative mx-auto w-full max-w-[440px] lg:ml-auto">
+          <div className="pointer-events-none absolute -inset-8 rounded-[40px] bg-gradient-to-br from-violet-600/[0.14] via-indigo-500/[0.08] to-transparent blur-3xl" />
 
-          <div className="absolute -inset-8 rounded-full bg-[#b7f77a]/[0.06] blur-[70px]" />
-
-          <div className="glass-panel float-slow relative overflow-hidden rounded-2xl">
-
-            {/* Window header */}
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
-
+          <div className="glass-panel purple-glow relative rounded-[26px] p-3">
+            <div className="flex items-center justify-between border-b border-violet-200/[0.09] px-3 pb-4 pt-2">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff625a]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#f5c451]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#75d879]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#f87171]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#a78bfa]" />
               </div>
 
-              <span className="font-mono text-[10px] text-[#657067]">
-                gaurav / profile.ts
+              <span className="text-[10px] tracking-wide text-[#77758d]">
+                gaurav.tsx
               </span>
 
-              <Code2 size={15} className="text-[#b7f77a]" />
+              <Code2 size={15} className="text-violet-300" />
             </div>
 
-            <div className="space-y-6 p-6 sm:p-8">
-
-              {/* Profile heading */}
-              <div>
-                <div className="mb-3 flex items-center gap-2 text-xs text-[#929b94]">
-                  <Sparkles size={14} className="text-[#b7f77a]" />
-                  DEVELOPER PROFILE
+            <div className="px-4 py-6 sm:px-6 sm:py-8">
+              <div className="mb-7 flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-300/20 bg-gradient-to-br from-violet-500/25 to-indigo-500/20 text-lg font-bold text-violet-200">
+                  GS
                 </div>
 
-                <h2 className="text-3xl font-semibold tracking-tight">
-                  Building with
-                  <br />
-                  <span className="text-[#b7f77a]">
-                    purpose & precision.
+                <div>
+                  <p className="text-sm font-semibold text-[#f4f1ff]">
+                    Gaurav Sheoran
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#9290a7]">
+                    Frontend Engineer
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3 font-mono text-[11px] leading-6 sm:text-[12px]">
+                <p className="text-[#77758d]">
+                  <span className="text-violet-300">const</span> engineer = {"{"}
+                </p>
+
+                <div className="pl-5">
+                  <p>
+                    <span className="text-indigo-300">name</span>
+                    <span className="text-[#9290a7]">: </span>
+                    <span className="text-emerald-300">"Gaurav"</span>,
+                  </p>
+                  <p>
+                    <span className="text-indigo-300">role</span>
+                    <span className="text-[#9290a7]">: </span>
+                    <span className="text-emerald-300">"Frontend Engineer"</span>,
+                  </p>
+                  <p>
+                    <span className="text-indigo-300">experience</span>
+                    <span className="text-[#9290a7]">: </span>
+                    <span className="text-amber-200">3+</span>,
+                  </p>
+                  <p>
+                    <span className="text-indigo-300">focus</span>
+                    <span className="text-[#9290a7]">: </span>
+                    <span className="text-emerald-300">"Product engineering"</span>,
+                  </p>
+                  <p>
+                    <span className="text-indigo-300">mindset</span>
+                    <span className="text-[#9290a7]">: </span>
+                    <span className="text-emerald-300">"Build with purpose"</span>
+                  </p>
+                </div>
+
+                <p className="text-[#77758d]">{"};"}</p>
+              </div>
+
+              <div className="my-7 h-px bg-violet-200/[0.09]" />
+
+              <div className="mb-3 flex items-center gap-2">
+                <Sparkles size={13} className="text-violet-300" />
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#aaa4c1]">
+                  Core technologies
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-lg border border-violet-300/[0.13] bg-violet-400/[0.055] px-2.5 py-1.5 text-[10px] text-[#c7c0dd] transition hover:border-violet-300/30 hover:bg-violet-400/[0.12]"
+                  >
+                    {technology}
                   </span>
-                </h2>
+                ))}
               </div>
 
-              {/* Developer code card */}
-              <div className="rounded-xl border border-white/[0.07] bg-black/25 p-4 font-mono text-xs leading-7">
-
-                <div className="text-[#69746b]">
-                  <span className="text-[#b7f77a]">const</span>{" "}
-                  engineer = {"{"}
-                </div>
-
-                <div className="pl-5">
-                  <span className="text-[#b7f77a]">name</span>:{" "}
-                  <span className="text-[#e7b982]">
-                    "Gaurav Sheoran"
-                  </span>,
-                </div>
-
-                <div className="pl-5">
-                  <span className="text-[#b7f77a]">role</span>:{" "}
-                  <span className="text-[#e7b982]">
-                    "Frontend Engineer"
-                  </span>,
-                </div>
-
-                <div className="pl-5">
-                  <span className="text-[#b7f77a]">experience</span>:{" "}
-                  <span className="text-[#e7b982]">
-                    "3+ years"
-                  </span>,
-                </div>
-
-                <div className="pl-5">
-                  <span className="text-[#b7f77a]">focus</span>: [
-                </div>
-
-                <div className="pl-10 text-[#e7b982]">
-                  "Product Engineering",
-                  <br />
-                  "Frontend Architecture",
-                  <br />
-                  "Performance & UX"
-                </div>
-
-                <div className="pl-5">],</div>
-
-                <div className="text-[#69746b]">
-                  {"};"}
-                </div>
-              </div>
-
-              {/* Technologies */}
-              <div>
-                <div className="mb-3 text-[10px] font-bold tracking-[0.16em] text-[#69746b]">
-                  CORE TECHNOLOGIES
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-[11px] text-[#c4ccc5]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Availability */}
-              <div className="flex items-center justify-between border-t border-white/[0.07] pt-4">
-
+              <div className="mt-7 flex items-center justify-between rounded-xl border border-violet-300/[0.12] bg-violet-400/[0.045] px-3.5 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#b7f77a]" />
-
-                  <span className="text-xs text-[#a3ada5]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-300 opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-300" />
+                  </span>
+                  <span className="text-[10px] text-[#c7c0dd]">
                     Open to opportunities
                   </span>
                 </div>
-
-                <span className="font-mono text-[10px] text-[#657067]">
-                  INDIA · REMOTE
+                <span className="text-[10px] text-violet-300">
+                  2026
                 </span>
-
               </div>
             </div>
           </div>
 
-          {/* Floating experience badge */}
-          <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-xl border border-white/10 bg-[#151b17] px-4 py-3 shadow-xl sm:flex">
+          <div className="float-slow glass-panel absolute -bottom-7 -left-5 rounded-2xl px-4 py-3 shadow-xl sm:-left-9">
+            <p className="text-[22px] font-semibold tracking-tight text-gradient">
+              3+
+            </p>
+            <p className="mt-0.5 text-[10px] text-[#a4a3b5]">
+              Years building products
+            </p>
+          </div>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#b7f77a]/10 text-[#b7f77a]">
-              <Code2 size={18} />
-            </div>
-
-            <div>
-              <div className="text-sm font-semibold">
-                3+ Years
-              </div>
-
-              <div className="text-[10px] text-[#929b94]">
-                Building for the web
-              </div>
-            </div>
+          <div className="float-slow absolute -right-3 top-16 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-300/20 bg-[#171528] text-violet-200 shadow-[0_0_30px_rgba(139,92,246,0.16)] sm:-right-6">
+            <Code2 size={20} />
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
       <a
         href="#work"
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] tracking-[0.18em] text-[#69746b] transition-colors hover:text-[#b7f77a] md:flex"
+        aria-label="Scroll to selected work"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#77758d] transition hover:text-violet-200 sm:flex"
       >
-        SCROLL TO EXPLORE
-        <ArrowDown size={13} />
+        <span className="text-[9px] uppercase tracking-[0.2em]">
+          Scroll to explore
+        </span>
+        <ArrowDown size={14} className="animate-bounce" />
       </a>
     </section>
   );
