@@ -119,37 +119,56 @@ a {
     0 0 70px rgba(99, 102, 241, 0.08);
 }
 
+
 .role-rotator {
   display: inline-block;
-  height: 1.35em;
+  height: 1.4em;
   overflow: hidden;
   vertical-align: bottom;
+  white-space: nowrap;
 }
 
 .role-rotator-inner {
   display: flex;
   flex-direction: column;
   animation: rotate-roles 9s ease-in-out infinite;
+  will-change: transform;
 }
 
-.role-rotator-inner span {
-  height: 1.35em;
-  line-height: 1.35em;
+.role-rotator-inner > span {
+  display: block;
+  flex: 0 0 1.4em;
+  height: 1.4em;
+  line-height: 1.4em;
   white-space: nowrap;
+
+  background: linear-gradient(
+    110deg,
+    #c4b5fd 0%,
+    #a78bfa 45%,
+    #818cf8 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 @keyframes rotate-roles {
   0%, 27% {
     transform: translateY(0);
   }
+
   33%, 60% {
-    transform: translateY(-1.35em);
+    transform: translateY(-1.4em);
   }
+
   66%, 93% {
-    transform: translateY(-2.7em);
+    transform: translateY(-2.8em);
   }
+
   100% {
-    transform: translateY(-4.05em);
+    transform: translateY(-4.2em);
   }
 }
 

@@ -1,21 +1,16 @@
 import Hero from "./src/Hero";
 import Navbar from "./src/Navbar";
+import SelectedWork from "./src/SelectedWork";
 
 
 const sections = [
-  {
-    id: "work",
-    number: "01",
-    title: "Selected Work",
-    subtitle: "A closer look at products I've built.",
-    description: "From product ideas to production-ready experiences.",
-  },
   {
     id: "experience",
     number: "02",
     title: "Experience",
     subtitle: "The teams, products and problems I've worked on.",
-    description: "A journey through the products and teams I've contributed to.",
+    description:
+      "A journey through the products and teams I've contributed to.",
   },
   {
     id: "stack",
@@ -29,7 +24,8 @@ const sections = [
     number: "04",
     title: "Let's Connect",
     subtitle: "Have an interesting opportunity? Let's talk.",
-    description: "I'm always interested in meaningful products and great teams.",
+    description:
+      "I'm always interested in meaningful products and great teams.",
   },
 ];
 
@@ -37,8 +33,8 @@ export default function Home() {
   return (
     <main className="site-shell">
       <Navbar />
-
       <Hero />
+      <SelectedWork />
 
       {sections.map((section) => (
         <section
@@ -66,7 +62,6 @@ export default function Home() {
       <footer className="container-width section-divider border-t py-8">
         <div className="flex flex-col justify-between gap-3 text-xs text-[#77758d] sm:flex-row">
           <p>© 2026 Gaurav Sheoran. All rights reserved.</p>
-
           <p>
             Designed & built with{" "}
             <span className="text-violet-300">Next.js</span>.

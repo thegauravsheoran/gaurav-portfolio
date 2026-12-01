@@ -42,7 +42,7 @@ export default function Navbar() {
             GS
           </span>
           <span className="hidden text-sm font-semibold tracking-tight text-[#f4f1ff] sm:block">
-            gaurav<span className="text-violet-300">.</span>
+            GAURAV<span className="text-violet-300">.</span>
           </span>
         </Link>
 
@@ -51,7 +51,7 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-[12px] font-medium text-[#a4a3b5] transition hover:text-violet-200"
+              className="text-[14px] font-medium text-[#a4a3b5] transition hover:text-violet-200"
             >
               {link.label}
             </Link>
