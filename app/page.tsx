@@ -1,7 +1,9 @@
+import Contact from "./src/Contact";
 import Experience from "./src/Experience";
 import Hero from "./src/Hero";
 import Navbar from "./src/Navbar";
 import SelectedWork from "./src/SelectedWork";
+import TechStack from "./src/TechStack";
 
 
 const sections = [
@@ -37,8 +39,10 @@ export default function Home() {
       <Hero />
       <Experience />
       <SelectedWork />
+      <TechStack />
+      <Contact />
 
-      {sections.map((section) => (
+      {/* {sections.map((section) => (
         <section
           key={section.id}
           id={section.id}
@@ -69,7 +73,7 @@ export default function Home() {
             <span className="text-violet-300">Next.js</span>.
           </p>
         </div>
-      </footer>
+      </footer> */}
     </main>
   );
 }

@@ -4,8 +4,8 @@ const experiences = [
   {
     company: "VOICEplug AI",
     role: "Frontend Engineer",
-    period: "Jun 2025 — Oct 2026",
-    location: "Remote",
+    period: "Jun 2025 — Nov 2026",
+    location: "Palo Alto, California (Remote)",
     type: "Full-time",
     current: true,
     description:
@@ -59,7 +59,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-24 sm:py-32">
+    <section id="experience" className="relative py-14 sm:py-20">
       <div className="container-width">
         <div className="mb-16 max-w-2xl">
           <div className="eyebrow mb-5">

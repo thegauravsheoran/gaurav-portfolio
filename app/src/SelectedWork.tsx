@@ -61,7 +61,7 @@ export default function SelectedWork() {
   return (
     <section
       id="work"
-      className="container-width section-divider border-t py-24 sm:py-32"
+      className="container-width section-divider border-t py-14 sm:py-20"
     >
       {/* Section heading */}
       <div className="mb-12 flex flex-col justify-between gap-5 sm:mb-16 sm:flex-row sm:items-end">
