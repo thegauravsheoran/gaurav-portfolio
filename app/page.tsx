@@ -1,3 +1,4 @@
+import Experience from "./src/Experience";
 import Hero from "./src/Hero";
 import Navbar from "./src/Navbar";
 import SelectedWork from "./src/SelectedWork";
@@ -34,6 +35,7 @@ export default function Home() {
     <main className="site-shell">
       <Navbar />
       <Hero />
+      <Experience />
       <SelectedWork />
 
       {sections.map((section) => (
